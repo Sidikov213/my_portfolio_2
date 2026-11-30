@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Montserrat, Source_Sans_3 } from "next/font/google";
-import { ThemeProvider } from "@/components/theme-provider";
 import { THEME_STORAGE_KEY } from "@/lib/theme";
 import { content } from "@/lib/content";
 import "./globals.css";

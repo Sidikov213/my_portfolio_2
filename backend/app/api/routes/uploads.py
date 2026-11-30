@@ -20,7 +20,7 @@ ALLOWED_CONTENT_TYPES = {
 MAX_BYTES = 8 * 1024 * 1024  # 8 MB
 
 PUBLIC_UPLOADS = (
-    Path(__file__).resolve().parents[3] / "frontend" / "public" / "uploads" / "projects"
+    Path(__file__).resolve().parents[4] / "frontend" / "public" / "uploads" / "projects"
 )
 
 

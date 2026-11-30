@@ -283,6 +283,7 @@ async def seed_database() -> None:
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    settings.check_production_secrets()
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     await ensure_project_columns()
@@ -292,7 +293,14 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title=settings.app_name, lifespan=lifespan)
+app = FastAPI(
+    title=settings.app_name,
+    lifespan=lifespan,
+    # Interactive API docs only outside production.
+    docs_url=None if settings.is_production else "/docs",
+    redoc_url=None if settings.is_production else "/redoc",
+    openapi_url=None if settings.is_production else "/openapi.json",
+)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins_list,

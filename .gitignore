@@ -15,3 +15,14 @@ Thumbs.db
 *.log
 *.zip
 backend/frontend/
+
+# Local working notes (not part of the project)
+_content-package/
+CONTENT_BRIEF.md
+FACTS_AND_SOURCES.md
+MISSING_CONTENT.md
+OPEN_ITEMS.md
+
+# Images uploaded through the admin panel
+frontend/public/uploads/projects/*
+!frontend/public/uploads/projects/.gitkeep

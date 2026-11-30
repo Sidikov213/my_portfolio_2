@@ -1,9 +1,10 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_current_admin
 from app.core.config import get_settings
+from app.core.rate_limit import login_limiter
 from app.core.security import create_access_token, hash_password, verify_password
 from app.db.session import get_db
 from app.models.user import User
@@ -14,10 +15,16 @@ settings = get_settings()
 
 
 @router.post("/login", response_model=TokenOut)
-async def login(payload: LoginRequest, db: AsyncSession = Depends(get_db)) -> TokenOut:
+async def login(
+    payload: LoginRequest, request: Request, db: AsyncSession = Depends(get_db)
+) -> TokenOut:
+    client = login_limiter.client_key(request)
+    login_limiter.check(client)
+
     user = (await db.execute(select(User).where(User.email == payload.email))).scalar_one_or_none()
 
     if not user or not verify_password(payload.password, user.hashed_password):
+        login_limiter.record_failure(client)
         if (
             payload.email.lower() == settings.admin_email.lower()
             and payload.password == settings.admin_password
@@ -32,6 +39,7 @@ async def login(payload: LoginRequest, db: AsyncSession = Depends(get_db)) -> To
     if not user.is_active or not user.is_superuser:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Admin access required")
 
+    login_limiter.reset(client)
     token = create_access_token(user.email, {"uid": user.id})
     return TokenOut(access_token=token)
 

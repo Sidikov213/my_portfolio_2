@@ -67,6 +67,19 @@ class ProjectWrite(BaseModel):
         slug = re.sub(r"-{2,}", "-", slug).strip("-")
         return slug or None
 
+    @field_validator("cover_url", "github_url", "live_url")
+    @classmethod
+    def validate_link(cls, value: str | None) -> str | None:
+        # Only http(s) links or site-relative paths: blocks javascript:/data: URLs in <a href>.
+        if value is None or value.strip() == "":
+            return None
+        value = value.strip()
+        if value.startswith("/") and not value.startswith("//"):
+            return value
+        if re.match(r"^https?://[^\s/]+", value, re.IGNORECASE):
+            return value
+        raise ValueError("Link must start with http://, https:// or /")
+
 
 def slugify(title: str) -> str:
     text = title.strip().lower()

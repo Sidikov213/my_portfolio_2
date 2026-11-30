@@ -6,11 +6,11 @@ from pydantic import BaseModel, Field
 class LeadCreate(BaseModel):
     name: str = Field(min_length=1, max_length=200)
     contact: str = Field(min_length=1, max_length=255)
-    company: str = ""
-    project_type: str = ""
-    description: str = ""
-    budget: str = ""
-    timeline: str = ""
+    company: str = Field(default="", max_length=200)
+    project_type: str = Field(default="", max_length=200)
+    description: str = Field(default="", max_length=5000)
+    budget: str = Field(default="", max_length=200)
+    timeline: str = Field(default="", max_length=200)
 
 
 class LeadOut(BaseModel):
@@ -43,8 +43,3 @@ class LeadAdminUpdate(BaseModel):
     notes: str | None = None
     priority: str | None = Field(default=None, pattern="^(hot|normal|low)$")
     is_seen: bool | None = None
-
-
-# backward-compatible alias used nowhere after update, keep for clarity
-class LeadStatusUpdate(LeadAdminUpdate):
-    pass
