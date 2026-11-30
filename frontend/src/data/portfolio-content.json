@@ -43,12 +43,12 @@
       "label": "активных клиентов в системе"
     },
     {
-      "value": "Топ-10",
-      "label": "финал федерального Альфа Хакатона"
+      "value": "2-е место",
+      "label": "финал хакатона Каспийского цифрового форума"
     },
     {
-      "value": "4 человека",
-      "label": "команда под руководством на хакатоне"
+      "value": "Топ-10",
+      "label": "финал федерального Альфа Хакатона"
     }
   ],
   "skillGroups": [
@@ -138,6 +138,17 @@
       ]
     },
     {
+      "company": "Хакатон IV Каспийского цифрового форума",
+      "role": "Участник команды «СМАЙЛ»",
+      "period": "Ноябрь 2026",
+      "location": "Махачкала",
+      "bullets": [
+        "2-е место в финале международного хакатона, кейс «Smart Caspian Transit».",
+        "За двое суток командой из 5 человек сделали «Каспийского диспетчера»: прогноз срыва стыковки с паромом и обходные маршруты.",
+        "Один backend на FastAPI для сайта логиста, Flutter-приложения и Telegram-бота."
+      ]
+    },
+    {
       "company": "Альфа Хакатон",
       "role": "Team Lead / Backend / AI",
       "period": "2026",
@@ -191,6 +202,34 @@
   ],
   "projects": [
     {
+      "slug": "caspian-dispatcher",
+      "title": "Каспийский диспетчер",
+      "category": "AI / логистика / хакатон",
+      "year": "2026",
+      "status": "hackathon-finalist",
+      "featured": true,
+      "role": "Участник команды «СМАЙЛ» (5 человек)",
+      "summary": "Система предупреждает логиста, что груз опоздает на паром через Каспий, и заранее предлагает обходной маршрут. Прогноз волны, оценка риска срыва стыковки, граф маршрутов, бронирование места и QR-пропуск одной операцией. Один backend для сайта, Flutter-приложения и Telegram-бота.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "CatBoost",
+        "networkx",
+        "Next.js",
+        "Flutter",
+        "aiogram 3",
+        "WebSocket"
+      ],
+      "results": [
+        "2-е место в финале международного хакатона IV Каспийского цифрового форума",
+        "Махачкала, 12–13 ноября 2026",
+        "206 автотестов backend"
+      ],
+      "github": "https://github.com/Sidikov213/caspian-dispatcher",
+      "live": null,
+      "cover": "/projects/caspian-dispatcher/cover.png"
+    },
+    {
       "slug": "loyalty-system",
       "title": "Production-система лояльности",
       "category": "Backend / автоматизация бизнеса",
@@ -214,31 +253,6 @@
       ],
       "github": "https://github.com/Sidikov213/loyalty_system",
       "live": "https://focushouse-loyalt.ru",
-      "cover": null
-    },
-    {
-      "slug": "installation-map",
-      "title": "Карта монтажей с Bitrix24 и Яндекс.Картами",
-      "category": "Backend / CRM integration",
-      "year": "2026",
-      "status": "production",
-      "featured": true,
-      "role": "Full-cycle Developer",
-      "summary": "Внутренний сервис для отображения монтажных объектов на Яндекс.Карте с синхронизацией сделок из Bitrix24.",
-      "stack": [
-        "Python",
-        "FastAPI",
-        "PostgreSQL",
-        "Bitrix24 API",
-        "Yandex Maps API"
-      ],
-      "results": [
-        "Развёрнут на production-домене",
-        "Защищённый доступ",
-        "Обработка адресов без координат"
-      ],
-      "github": "https://github.com/Sidikov213/karta_bitrix_integration",
-      "live": "https://mistroy-karta.com/login",
       "cover": null
     },
     {
@@ -269,27 +283,124 @@
       "cover": null
     },
     {
-      "slug": "athletica",
-      "title": "Атлетика - система управления спортивным клубом",
-      "category": "Fullstack / дипломный проект",
+      "slug": "chatograf",
+      "title": "Чатограф — итоги года вашего чата",
+      "category": "Frontend / продукт",
       "year": "2026",
-      "status": "completed-educational",
-      "featured": false,
-      "role": "Fullstack Developer / Database Designer",
-      "summary": "Информационная система для клиентов, тренеров, абонементов, тренировок, бронирований, платежей и аналитики.",
+      "status": "completed-portfolio",
+      "featured": true,
+      "role": "Автор проекта",
+      "summary": "Загружаете экспорт чата из Telegram, WhatsApp или Instagram — получаете статистику и 12 карточек в формате сторис. Всё считается в браузере: у страницы нет сервера, сетевые запросы запрещены политикой CSP.",
       "stack": [
-        "FastAPI",
-        "React",
-        "TypeScript",
-        "SQLAlchemy",
-        "SQLite",
-        "JWT"
+        "JavaScript",
+        "Canvas",
+        "esbuild",
+        "GitHub Pages"
       ],
       "results": [
-        "Завершённый дипломный проект",
-        "Красный диплом"
+        "Работает офлайн, переписка не покидает устройство",
+        "Telegram, WhatsApp, Instagram",
+        "25 наград и дашборд активности"
       ],
-      "github": null,
+      "github": "https://github.com/Sidikov213/Chatograf",
+      "live": "https://sidikov213.github.io/Chatograf/",
+      "cover": "/projects/chatograf/cover.png"
+    },
+    {
+      "slug": "installation-map",
+      "title": "Карта монтажей с Bitrix24 и Яндекс.Картами",
+      "category": "Backend / CRM integration",
+      "year": "2026",
+      "status": "production",
+      "featured": false,
+      "role": "Full-cycle Developer",
+      "summary": "Внутренний сервис для отображения монтажных объектов на Яндекс.Карте с синхронизацией сделок из Bitrix24.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Bitrix24 API",
+        "Yandex Maps API"
+      ],
+      "results": [
+        "Развёрнут на production-домене",
+        "Защищённый доступ",
+        "Обработка адресов без координат"
+      ],
+      "github": "https://github.com/Sidikov213/karta_bitrix_integration",
+      "live": "https://mistroy-karta.com/login",
+      "cover": null
+    },
+    {
+      "slug": "chess-coach",
+      "title": "Chess Coach — шахматный тренер",
+      "category": "Desktop / веб-приложение",
+      "year": "2026",
+      "status": "completed-portfolio",
+      "featured": false,
+      "role": "Автор проекта",
+      "summary": "Настольное приложение и сайт: игра со Stockfish, 8 ботов-персонажей, разбор партий, тренировка на своих ошибках, Chess960, игра по сети и клипы 9:16 для соцсетей.",
+      "stack": [
+        "TypeScript",
+        "Electron",
+        "Vite",
+        "Stockfish",
+        "Supabase"
+      ],
+      "results": [
+        "Оценка каждого хода и подсказки",
+        "33 достижения",
+        "Сборка под Windows и веб"
+      ],
+      "github": "https://github.com/Sidikov213/chess_mat",
+      "live": null,
+      "cover": null
+    },
+    {
+      "slug": "dorogoy-son",
+      "title": "Дорогой сон — будильник со штрафами",
+      "category": "Mobile / прототип",
+      "year": "2026",
+      "status": "completed-demo",
+      "featured": false,
+      "role": "Автор проекта",
+      "summary": "Будильник, в котором поспать ещё стоит денег: встал — бесплатно, отложил — заплатил. Подъём подтверждается своим QR-кодом и 20 шагами, штрафы уходят в приют для животных.",
+      "stack": [
+        "Flutter",
+        "Dart",
+        "Android",
+        "GitHub Actions"
+      ],
+      "results": [
+        "40 тестов логики и сценариев",
+        "APK собирается автоматически",
+        "Защита от обхода будильника"
+      ],
+      "github": "https://github.com/Sidikov213/Dorogoy_son",
+      "live": "https://github.com/Sidikov213/Dorogoy_son/releases/latest/download/dorogoy-son.apk",
+      "cover": null
+    },
+    {
+      "slug": "amirov-tour",
+      "title": "Амиров-Тур — сайт туроператора",
+      "category": "Fullstack / редизайн",
+      "year": "2026",
+      "status": "completed-demo",
+      "featured": false,
+      "role": "Fullstack Developer",
+      "summary": "Концепт редизайна сайта туроператора: каталог экскурсий, статические страницы туров, SEO-разметка и заявки сразу в Telegram менеджеру.",
+      "stack": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Telegram Bot API"
+      ],
+      "results": [
+        "15 экскурсий с фильтром",
+        "Sitemap, Open Graph, JSON-LD",
+        "Редиректы со старых адресов"
+      ],
+      "github": "https://github.com/Sidikov213/amirov_tour",
       "live": null,
       "cover": null
     },
@@ -343,6 +454,31 @@
         "Docker Compose"
       ],
       "github": "https://github.com/Sidikov213/url-shortener-service",
+      "live": null,
+      "cover": null
+    },
+    {
+      "slug": "athletica",
+      "title": "Атлетика - система управления спортивным клубом",
+      "category": "Fullstack / дипломный проект",
+      "year": "2026",
+      "status": "completed-educational",
+      "featured": false,
+      "role": "Fullstack Developer / Database Designer",
+      "summary": "Информационная система для клиентов, тренеров, абонементов, тренировок, бронирований, платежей и аналитики.",
+      "stack": [
+        "FastAPI",
+        "React",
+        "TypeScript",
+        "SQLAlchemy",
+        "SQLite",
+        "JWT"
+      ],
+      "results": [
+        "Завершённый дипломный проект",
+        "Красный диплом"
+      ],
+      "github": null,
       "live": null,
       "cover": null
     }

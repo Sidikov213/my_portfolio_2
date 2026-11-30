@@ -27,14 +27,10 @@ export function ProjectDetail({ slug }: { slug: string }) {
         <p className="mt-6 max-w-3xl text-lg text-mute">{project.summary}</p>
 
         {cover ? (
-          <div className="relative mt-10 aspect-[16/8] overflow-hidden border border-line bg-surface">
-            <Image src={cover} alt={project.title} fill className="object-cover" sizes="100vw" priority />
+          <div className="relative mt-10 aspect-[16/10] overflow-hidden border border-line bg-surface">
+            <Image src={cover} alt={project.title} fill className="object-cover object-top" sizes="100vw" priority />
           </div>
-        ) : (
-          <div className="mt-10 flex min-h-[240px] items-end border border-line bg-surface p-8">
-            <p className="font-mono text-sm uppercase tracking-[0.16em] text-mute">{t.projects.mediaTodo}</p>
-          </div>
-        )}
+        ) : null}
 
         <dl className="mt-12 grid gap-6 border-t border-line pt-8 text-sm uppercase tracking-[0.12em] md:grid-cols-4">
           <div>
@@ -43,7 +39,9 @@ export function ProjectDetail({ slug }: { slug: string }) {
           </div>
           <div>
             <dt className="text-mute">{t.projects.status}</dt>
-            <dd className="mt-2 normal-case tracking-normal text-ink">{project.status}</dd>
+            <dd className="mt-2 normal-case tracking-normal text-ink">
+              {t.projects.statusLabels[project.status as keyof typeof t.projects.statusLabels] ?? project.status}
+            </dd>
           </div>
           <div>
             <dt className="text-mute">{t.projects.role}</dt>

@@ -11,6 +11,7 @@ from app.db.base import Base
 from app.db.session import SessionLocal, engine
 from app.models import Category, Lead, Profile, Project, Service, User  # noqa: F401
 from app.core.security import hash_password
+from app.services.content_sync import sync_projects_from_content
 
 
 settings = get_settings()
@@ -289,6 +290,8 @@ async def lifespan(_: FastAPI):
     await ensure_project_columns()
     await ensure_lead_columns()
     await seed_database()
+    async with SessionLocal() as db:
+        await sync_projects_from_content(db)
     await seed_admin_user()
     yield
 

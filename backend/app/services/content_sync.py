@@ -139,3 +139,59 @@ async def sync_services_to_content(db: AsyncSession) -> None:
     payload = _load()
     payload["services"] = services
     _save(payload)
+
+
+
+def _apply_content_item(project: Project, item: dict, index: int) -> None:
+    year = str(item.get("year") or "").strip()
+    project.title = item.get("title") or project.slug
+    project.summary = item.get("summary") or ""
+    project.cover_url = item.get("cover")
+    project.year = int(year) if year.isdigit() else None
+    project.role = item.get("role") or ""
+    project.technologies = ", ".join(item.get("stack") or [])
+    project.content_blocks = json.dumps(item.get("results") or [], ensure_ascii=False)
+    project.github_url = item.get("github")
+    project.live_url = item.get("live")
+    project.status = item.get("status") or "production"
+    project.category_label = item.get("category") or ""
+    project.sort_order = index + 1
+    project.is_featured = bool(item.get("featured"))
+    project.is_published = True
+    project.is_draft = False
+
+
+async def sync_projects_from_content(db: AsyncSession) -> None:
+    """Make the published projects in the database match portfolio-content.json.
+
+    The JSON file in git is what the public site is built from, and every admin save
+    rewrites it from the database. Running this on startup keeps the two in sync, so
+    projects added to the JSON in git are not wiped by the next admin save.
+    Drafts and unpublished projects (absent from the JSON) are left untouched.
+    """
+    if not CONTENT_PATH.exists():
+        return
+
+    items = [item for item in (_load().get("projects") or []) if item.get("slug")]
+    result = await db.execute(select(Project).where(Project.slug.in_([i["slug"] for i in items])))
+    by_slug = {project.slug: project for project in result.scalars().all()}
+
+    for index, item in enumerate(items):
+        project = by_slug.get(item["slug"])
+        if project is None:
+            project = Project(slug=item["slug"], client_name="")
+            db.add(project)
+        _apply_content_item(project, item, index)
+
+    # Published projects that are no longer in the JSON were removed from the site in git.
+    stale = await db.execute(
+        select(Project).where(
+            Project.is_published.is_(True),
+            Project.is_draft.is_(False),
+            Project.slug.not_in([i["slug"] for i in items]),
+        )
+    )
+    for project in stale.scalars().all():
+        project.is_published = False
+
+    await db.commit()

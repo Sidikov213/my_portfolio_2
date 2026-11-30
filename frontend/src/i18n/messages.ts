@@ -62,7 +62,6 @@ export const messages = {
       results: "Результаты",
       open: "Открыть проект",
       next: "Далее",
-      mediaTodo: "TODO: добавить анонимизированные скриншоты кейса",
       featured: "Избранное",
       groups: {
         development: "Production",
@@ -178,7 +177,6 @@ export const messages = {
       results: "Results",
       open: "Open project",
       next: "Next",
-      mediaTodo: "TODO: add anonymized case screenshots",
       featured: "Featured",
       groups: {
         development: "Production",

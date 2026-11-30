@@ -21,8 +21,8 @@ const enOverlay = {
   stats: [
     { value: "57M+ RUB", label: "processed through the production loyalty system" },
     { value: "190", label: "active clients in the system" },
+    { value: "2nd place", label: "Caspian Digital Forum hackathon final" },
     { value: "Top 10", label: "federal Alfa Hackathon final" },
-    { value: "4 people", label: "team led at the hackathon" },
   ],
   skillGroups: [
     {
@@ -61,6 +61,17 @@ const enOverlay = {
         "Integrated Bitrix24 CRM into client business workflows.",
         "Developed Telegram bots and AI features with OpenAI/OpenRouter.",
         "Deployed apps on Linux VPS with Nginx, Docker, Uvicorn, and systemd.",
+      ],
+    },
+    {
+      company: "IV Caspian Digital Forum Hackathon",
+      role: "Member of team SMILE",
+      period: "November 2026",
+      location: "Makhachkala",
+      bullets: [
+        "2nd place in the final of the international hackathon, \"Smart Caspian Transit\" case.",
+        "In two days, a team of five built Caspian Dispatcher: it predicts missed ferry connections and proposes detour routes.",
+        "One FastAPI backend for the logistician website, a Flutter app, and a Telegram bot.",
       ],
     },
     {
@@ -112,6 +123,50 @@ const enOverlay = {
     },
   },
   projects: {
+    "caspian-dispatcher": {
+      title: "Caspian Dispatcher",
+      category: "AI / logistics / hackathon",
+      role: "Member of team SMILE (5 people)",
+      summary:
+        "Warns a logistician that cargo will miss the ferry across the Caspian Sea and proposes a ready detour in advance. Wave forecast, missed-connection risk, route graph, and seat booking plus QR pass in one operation. One backend for the website, a Flutter app, and a Telegram bot.",
+      results: [
+        "2nd place in the final of the international IV Caspian Digital Forum hackathon",
+        "Makhachkala, November 12–13, 2026",
+        "206 backend tests",
+      ],
+    },
+    chatograf: {
+      title: "Chatograf — your chat's year in review",
+      category: "Frontend / product",
+      role: "Author",
+      summary:
+        "Upload a chat export from Telegram, WhatsApp, or Instagram and get stats plus 12 story-format cards. Everything runs in the browser: the page has no server, and CSP blocks all network requests.",
+      results: ["Works offline, chats never leave the device", "Telegram, WhatsApp, Instagram", "25 awards and an activity dashboard"],
+    },
+    "chess-coach": {
+      title: "Chess Coach",
+      category: "Desktop / web app",
+      role: "Author",
+      summary:
+        "Desktop app and website: play Stockfish, 8 bot personalities, game analysis, training on your own mistakes, Chess960, network play, and 9:16 clips for social media.",
+      results: ["Every move evaluated, with hints", "33 achievements", "Windows and web builds"],
+    },
+    "dorogoy-son": {
+      title: "Costly Sleep — an alarm with fines",
+      category: "Mobile / prototype",
+      role: "Author",
+      summary:
+        "An alarm where sleeping in costs money: get up for free, snooze and pay. Waking up is confirmed by scanning your own QR code and walking 20 steps; fines go to an animal shelter.",
+      results: ["40 logic and scenario tests", "APK built automatically", "Protection against dodging the alarm"],
+    },
+    "amirov-tour": {
+      title: "Amirov-Tour — tour operator website",
+      category: "Fullstack / redesign",
+      role: "Fullstack Developer",
+      summary:
+        "A redesign concept for a tour operator: excursion catalog, static tour pages, SEO markup, and booking requests sent straight to a manager in Telegram.",
+      results: ["15 excursions with filters", "Sitemap, Open Graph, JSON-LD", "Redirects from old URLs"],
+    },
     "loyalty-system": {
       title: "Production loyalty system",
       category: "Backend / business automation",
