@@ -97,6 +97,7 @@ export type AdminProject = {
   client_name: string;
   github_url: string | null;
   live_url: string | null;
+  video_url: string | null;
   status: string;
   category_id: number | null;
   category_name: string | null;
@@ -119,6 +120,7 @@ export type ProjectWritePayload = {
   client_name: string;
   github_url?: string | null;
   live_url?: string | null;
+  video_url?: string | null;
   status: string;
   category_id?: number | null;
   category_label?: string;

@@ -45,6 +45,7 @@ def project_to_content_item(project: Project) -> dict:
         "github": project.github_url,
         "live": project.live_url,
         "cover": project.cover_url,
+        "video": project.video_url,
     }
 
 
@@ -153,6 +154,7 @@ def _apply_content_item(project: Project, item: dict, index: int) -> None:
     project.content_blocks = json.dumps(item.get("results") or [], ensure_ascii=False)
     project.github_url = item.get("github")
     project.live_url = item.get("live")
+    project.video_url = item.get("video")
     project.status = item.get("status") or "production"
     project.category_label = item.get("category") or ""
     project.sort_order = index + 1

@@ -35,6 +35,7 @@ type FormState = {
   client_name: string;
   github_url: string;
   live_url: string;
+  video_url: string;
   status: string;
   category_id: string;
   category_label: string;
@@ -56,6 +57,7 @@ const emptyForm = (): FormState => ({
   client_name: "",
   github_url: "",
   live_url: "",
+  video_url: "",
   status: "production",
   category_id: "",
   category_label: "",
@@ -78,6 +80,7 @@ function projectToForm(project: AdminProject): FormState {
     client_name: project.client_name,
     github_url: project.github_url ?? "",
     live_url: project.live_url ?? "",
+    video_url: project.video_url ?? "",
     status: project.status || "production",
     category_id: project.category_id != null ? String(project.category_id) : "",
     category_label: project.category_label || project.category_name || "",
@@ -107,6 +110,7 @@ function formToPayload(form: FormState): ProjectWritePayload {
     client_name: form.client_name.trim(),
     github_url: form.github_url.trim() || null,
     live_url: form.live_url.trim() || null,
+    video_url: form.video_url.trim() || null,
     status: form.status,
     category_id: form.category_id ? Number(form.category_id) : null,
     category_label: form.category_label.trim(),
@@ -364,6 +368,15 @@ export default function AdminProjectsPage() {
                   value={form.live_url}
                   onChange={(e) => patchForm("live_url", e.target.value)}
                   placeholder="https://..."
+                />
+              </label>
+
+              <label className="admin-form__full">
+                <span>Видео-ролик (MP4)</span>
+                <input
+                  value={form.video_url}
+                  onChange={(e) => patchForm("video_url", e.target.value)}
+                  placeholder="/projects/slug/promo.mp4 или https://..."
                 />
               </label>
 

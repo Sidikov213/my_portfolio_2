@@ -135,6 +135,18 @@ const enOverlay = {
         "206 backend tests",
       ],
     },
+    glint: {
+      title: "Glint — screen recordings that shine",
+      category: "Frontend / product",
+      role: "Author",
+      summary:
+        "A free in-browser screen recording editor. Record your screen and Glint zooms in where you click and type, puts the recording on a calm background, adds a webcam bubble, and exports MP4 or GIF. Nothing is uploaded: everything is processed on your device with WebCodecs.",
+      results: [
+        "Auto-zoom on on-screen activity",
+        "MP4, WebM, GIF export up to 4K and 9:16 for Reels and TikTok",
+        "Works offline, no sign-up, no uploads",
+      ],
+    },
     chatograf: {
       title: "Chatograf — your chat's year in review",
       category: "Frontend / product",

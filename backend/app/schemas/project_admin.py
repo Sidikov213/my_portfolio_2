@@ -27,6 +27,7 @@ class ProjectAdminOut(BaseModel):
     client_name: str = ""
     github_url: str | None = None
     live_url: str | None = None
+    video_url: str | None = None
     status: str = "production"
     category_id: int | None = None
     category_name: str | None = None
@@ -49,6 +50,7 @@ class ProjectWrite(BaseModel):
     client_name: str = ""
     github_url: str | None = None
     live_url: str | None = None
+    video_url: str | None = None
     status: str = "production"
     category_id: int | None = None
     category_label: str = ""
@@ -67,7 +69,7 @@ class ProjectWrite(BaseModel):
         slug = re.sub(r"-{2,}", "-", slug).strip("-")
         return slug or None
 
-    @field_validator("cover_url", "github_url", "live_url")
+    @field_validator("cover_url", "github_url", "live_url", "video_url")
     @classmethod
     def validate_link(cls, value: str | None) -> str | None:
         # Only http(s) links or site-relative paths: blocks javascript:/data: URLs in <a href>.
@@ -134,6 +136,7 @@ def project_to_admin(project: Any) -> ProjectAdminOut:
         client_name=project.client_name or "",
         github_url=getattr(project, "github_url", None),
         live_url=getattr(project, "live_url", None),
+        video_url=getattr(project, "video_url", None),
         status=getattr(project, "status", None) or "production",
         category_id=project.category_id,
         category_name=project.category.name if project.category else None,

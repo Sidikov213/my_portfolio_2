@@ -28,6 +28,8 @@ async def ensure_project_columns() -> None:
             statements.append("ALTER TABLE projects ADD COLUMN github_url VARCHAR(500)")
         if "live_url" not in cols:
             statements.append("ALTER TABLE projects ADD COLUMN live_url VARCHAR(500)")
+        if "video_url" not in cols:
+            statements.append("ALTER TABLE projects ADD COLUMN video_url VARCHAR(500)")
         if "status" not in cols:
             statements.append(
                 "ALTER TABLE projects ADD COLUMN status VARCHAR(80) DEFAULT 'production'"

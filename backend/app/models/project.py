@@ -20,6 +20,7 @@ class Project(Base, TimestampMixin):
     content_blocks: Mapped[str] = mapped_column(Text, default="[]")
     github_url: Mapped[str | None] = mapped_column(String(500), nullable=True, default=None)
     live_url: Mapped[str | None] = mapped_column(String(500), nullable=True, default=None)
+    video_url: Mapped[str | None] = mapped_column(String(500), nullable=True, default=None)
     status: Mapped[str] = mapped_column(String(80), default="production")
     category_label: Mapped[str] = mapped_column(String(200), default="")
     category_id: Mapped[int | None] = mapped_column(ForeignKey("categories.id"), nullable=True)

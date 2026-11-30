@@ -227,7 +227,8 @@
       ],
       "github": "https://github.com/Sidikov213/caspian-dispatcher",
       "live": null,
-      "cover": "/projects/caspian-dispatcher/cover.png"
+      "cover": "/projects/caspian-dispatcher/cover.png",
+      "video": null
     },
     {
       "slug": "loyalty-system",
@@ -253,7 +254,8 @@
       ],
       "github": "https://github.com/Sidikov213/loyalty_system",
       "live": "https://focushouse-loyalt.ru",
-      "cover": null
+      "cover": null,
+      "video": null
     },
     {
       "slug": "smile-ai",
@@ -280,7 +282,37 @@
       ],
       "github": "https://github.com/Sidikov213/TG_bot_alfha",
       "live": "https://t.me/alphacapillot_bot",
-      "cover": null
+      "cover": null,
+      "video": null
+    },
+    {
+      "slug": "glint",
+      "title": "Glint — записи экрана, которые сияют",
+      "category": "Frontend / продукт",
+      "year": "2026",
+      "status": "completed-portfolio",
+      "featured": true,
+      "role": "Автор проекта",
+      "summary": "Бесплатный редактор записей экрана прямо в браузере. Записываете экран — Glint сам приближает камеру туда, где вы кликаете и печатаете, кладёт запись на красивый фон, добавляет кружок с веб-камеры и экспортирует MP4 или GIF. Ничего не загружается на сервер: всё считается на устройстве через WebCodecs.",
+      "stack": [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "WebCodecs",
+        "Canvas 2D",
+        "mediabunny",
+        "Zustand",
+        "Vitest"
+      ],
+      "results": [
+        "Автозум по действиям на экране",
+        "Экспорт MP4, WebM, GIF до 4K и в 9:16 для Reels и TikTok",
+        "Работает офлайн, без регистрации и загрузок на сервер"
+      ],
+      "github": "https://github.com/Sidikov213/glint",
+      "live": "https://sidikov213.github.io/glint/",
+      "cover": "/projects/glint/cover.jpg",
+      "video": "/projects/glint/promo.mp4"
     },
     {
       "slug": "chatograf",
@@ -304,7 +336,8 @@
       ],
       "github": "https://github.com/Sidikov213/Chatograf",
       "live": "https://sidikov213.github.io/Chatograf/",
-      "cover": "/projects/chatograf/cover.png"
+      "cover": "/projects/chatograf/cover.png",
+      "video": null
     },
     {
       "slug": "installation-map",
@@ -329,7 +362,8 @@
       ],
       "github": "https://github.com/Sidikov213/karta_bitrix_integration",
       "live": "https://mistroy-karta.com/login",
-      "cover": null
+      "cover": null,
+      "video": null
     },
     {
       "slug": "chess-coach",
@@ -354,7 +388,8 @@
       ],
       "github": "https://github.com/Sidikov213/chess_mat",
       "live": null,
-      "cover": null
+      "cover": null,
+      "video": null
     },
     {
       "slug": "dorogoy-son",
@@ -378,7 +413,8 @@
       ],
       "github": "https://github.com/Sidikov213/Dorogoy_son",
       "live": "https://github.com/Sidikov213/Dorogoy_son/releases/latest/download/dorogoy-son.apk",
-      "cover": null
+      "cover": null,
+      "video": null
     },
     {
       "slug": "amirov-tour",
@@ -402,7 +438,8 @@
       ],
       "github": "https://github.com/Sidikov213/amirov_tour",
       "live": null,
-      "cover": null
+      "cover": null,
+      "video": null
     },
     {
       "slug": "hair-lab",
@@ -428,7 +465,8 @@
       ],
       "github": "https://github.com/Sidikov213/Barbershop_hairlab",
       "live": null,
-      "cover": "/projects/hair-lab/portfolio-card.png"
+      "cover": "/projects/hair-lab/portfolio-card.png",
+      "video": null
     },
     {
       "slug": "url-shortener",
@@ -455,7 +493,8 @@
       ],
       "github": "https://github.com/Sidikov213/url-shortener-service",
       "live": null,
-      "cover": null
+      "cover": null,
+      "video": null
     },
     {
       "slug": "athletica",
@@ -480,7 +519,8 @@
       ],
       "github": null,
       "live": null,
-      "cover": null
+      "cover": null,
+      "video": null
     }
   ]
 }

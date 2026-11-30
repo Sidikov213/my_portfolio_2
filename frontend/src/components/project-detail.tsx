@@ -26,7 +26,23 @@ export function ProjectDetail({ slug }: { slug: string }) {
         <h1 className="font-display mt-4 max-w-5xl text-4xl tracking-tight md:text-6xl">{project.title}</h1>
         <p className="mt-6 max-w-3xl text-lg text-mute">{project.summary}</p>
 
-        {cover ? (
+        {project.video ? (
+          <div className="mt-10 flex justify-center border border-line bg-surface p-4 md:p-8">
+            {/* Plays muted on loop like a GIF; controls let the visitor unmute or pause. */}
+            <video
+              key={project.video}
+              src={project.video}
+              className="block h-auto max-h-[78vh] w-auto max-w-full shadow-[0_24px_60px_-28px_rgba(0,0,0,0.45)]"
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              preload="metadata"
+              aria-label={project.title}
+            />
+          </div>
+        ) : cover ? (
           <div className="relative mt-10 aspect-[16/10] overflow-hidden border border-line bg-surface">
             <Image src={cover} alt={project.title} fill className="object-cover object-top" sizes="100vw" priority />
           </div>

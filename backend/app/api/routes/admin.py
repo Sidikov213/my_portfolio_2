@@ -92,6 +92,7 @@ def _apply_write(project: Project, payload: ProjectWrite) -> None:
     project.content_blocks = json.dumps(payload.results, ensure_ascii=False)
     project.github_url = payload.github_url or None
     project.live_url = payload.live_url or None
+    project.video_url = payload.video_url or None
     project.status = payload.status or "production"
     project.category_id = payload.category_id
     project.category_label = payload.category_label or ""
