@@ -84,6 +84,14 @@ npm run dev
 
 На чистом Ubuntu-сервере `scripts/provision-server.sh` ставит зависимости, генерирует случайные `SECRET_KEY` и пароль администратора (сохраняется в `/root/portfolio-admin.txt`), собирает фронтенд и настраивает nginx и systemd. Обновление — `scripts/deploy.sh` (локально) или `scripts/deploy-on-server.sh` (на сервере).
 
+**HTTPS и домен.** Когда DNS-запись домена (A-запись `@` и `www`) указывает на сервер, запустите на сервере:
+
+```bash
+DOMAIN=sidikovsd.ru EMAIL=you@example.com bash /var/www/portfolio/scripts/enable-https.sh
+```
+
+Скрипт проверит DNS, выпустит бесплатный сертификат Let's Encrypt (продлевается сам), включит редирект с HTTP на HTTPS и переключит сайт и API на `https://домен`.
+
 ## Лицензия
 
 Код открыт для просмотра как пример работы. Тексты, фотографии и резюме принадлежат автору.
